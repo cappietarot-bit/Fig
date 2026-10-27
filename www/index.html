@@ -468,7 +468,7 @@ body{
 
 <script>
 /* Paste the Google Form link here to wire up the Share button. */
-var FORM_URL = "";
+var FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfcm-HxPQWsc1dYKQxL9oZlJk8CuTKjUEXPrkyolAk_UJz3rQ/viewform";
 
 var KEY = "fig_v1";
 var EPOCH = Date.UTC(2026, 0, 1);          /* day 0. everyone sees the same card. */
@@ -996,10 +996,11 @@ function wire(){
     e.currentTarget.textContent = on ? "Saved" : "Save";
   });
 
-  document.getElementById("shareBtn").addEventListener("click", function(e){
+  var shareBtn = document.getElementById("shareBtn");
+  if (!FORM_URL) shareBtn.style.display = "none";
+  else shareBtn.addEventListener("click", function(e){
     e.stopPropagation();
-    if (FORM_URL) window.open(FORM_URL, "_blank", "noopener");
-    else toast("Add your form link in FORM_URL");
+    if (!window.open(FORM_URL, "_blank", "noopener")) window.location.href = FORM_URL;
   });
 }
 
