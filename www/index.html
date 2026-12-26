@@ -1133,5 +1133,15 @@ getJSON("content")
   window.addEventListener("resize", function(){ size(); if (still) draw(); });
 })();
 </script>
+
+<script>
+  /* Keep Fig on the device, so it opens with no signal. The phone apps carry
+     their own copy already; this is the web one. */
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function () {});
+    });
+  }
+</script>
 </body>
 </html>
